@@ -74,6 +74,7 @@ export interface CatalogProduct {
 }
 
 const catalogEntries = catalogJson as Record<CatalogKey, CatalogJsonEntry>;
+const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/$/, "");
 
 export const products: CatalogProduct[] = (
   Object.keys(catalogEntries) as CatalogKey[]
@@ -83,7 +84,7 @@ export const products: CatalogProduct[] = (
   return {
     slug,
     name: entry.name,
-    image: entry.image,
+    image: `${basePath}${entry.image}`,
     price: entry.price,
     ...(entry.mrp !== undefined ? { mrp: entry.mrp } : {}),
     currency: entry.currency,

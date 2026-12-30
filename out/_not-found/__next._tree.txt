@@ -1,0 +1,4 @@
+:HL["/electronics-villa/_next/static/chunks/3vjv_uy_h2ost.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
+0:{"b":"eESIWsUPxdqpWbqkfIXhm","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

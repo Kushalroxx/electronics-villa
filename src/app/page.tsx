@@ -1,18 +1,10 @@
-import { cacheLife } from "next/cache";
-
 import { Catalog } from "@/components/catalog";
 import { Hero } from "@/components/hero";
 import { categories, products } from "@/data/catalog";
 import { Reveal } from "@/lib/motion";
 
-async function getCurrentYear() {
-  "use cache";
-  cacheLife("weeks");
-  return new Date().getFullYear();
-}
-
-export default async function Home() {
-  const currentYear = await getCurrentYear();
+export default function Home() {
+  const currentYear = new Date().getFullYear();
 
   return (
     <>
