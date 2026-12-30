@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -15,10 +15,21 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Electronics Villa",
   description: "Powering Your Digital Life",
+  applicationName: "Electronics Villa",
   appleWebApp: {
     title: "Electronics Villa",
   },
 };
+
+export const viewport: Viewport = {
+  themeColor: "#080B10",
+  colorScheme: "dark",
+};
+
+const noScriptVisibilityStyle = [
+  "[data-motion-reveal],[data-motion-hero]{opacity:1!important;transform:none!important;translate:none!important;scale:none!important;clip-path:none!important}",
+  "[data-motion-dialog]{transition:none!important}",
+].join("");
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -26,7 +37,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col bg-background text-foreground">
+        <noscript>
+          <style>{noScriptVisibilityStyle}</style>
+        </noscript>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:border focus:border-accent-soft focus:bg-card focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-foreground"
+        >
+          Skip to content
+        </a>
+        {children}
+      </body>
     </html>
   );
 }
