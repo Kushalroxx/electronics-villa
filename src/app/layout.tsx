@@ -22,12 +22,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
   themeColor: "#080B10",
   colorScheme: "dark",
 };
 
 const noScriptVisibilityStyle = [
-  "[data-motion-reveal],[data-motion-hero]{opacity:1!important;transform:none!important;translate:none!important;scale:none!important;clip-path:none!important}",
+  "[data-motion-reveal],[data-motion-hero],[data-motion-drawer],[data-motion-tile]",
+  "{opacity:1!important;transform:none!important;translate:none!important;scale:none!important;rotate:none!important;clip-path:none!important;transition:none!important;animation:none!important}",
   "[data-motion-dialog]{transition:none!important}",
 ].join("");
 
@@ -37,13 +40,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground">
+      <body className="flex min-h-full flex-col bg-background text-foreground">
         <noscript>
           <style>{noScriptVisibilityStyle}</style>
         </noscript>
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:border focus:border-accent-soft focus:bg-card focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-foreground"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:border focus:border-accent-soft focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-foreground"
         >
           Skip to content
         </a>

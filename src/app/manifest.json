@@ -1,6 +1,7 @@
 {
   "name": "Electronics Villa",
   "short_name": "Electronics Villa",
+  "description": "Powering Your Digital Life — animated storefront demo.",
   "icons": [
     {
       "src": "web-app-manifest-192x192.png",
